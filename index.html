@@ -74,6 +74,7 @@ svg{display:block}
 .top{position:relative;display:flex;align-items:center;gap:10px 16px;padding:12px 0 13px;margin-bottom:18px;flex-wrap:wrap;border-bottom:1px solid var(--sh-line)}
 .top .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;min-width:150px}
 .top .logo svg{width:24px;height:24px}
+.top .logo .kx{font-size:15px;font-weight:700;color:var(--wolf);margin-left:2px}.top .logo .kx b{color:#004191;font-weight:900;letter-spacing:.03em}   /* 발표판: 학교 연계 표시 */
 /* 장 셋 + 단계 — 기존 보기 단추(#vw-*)가 곧 장 */
 .sh-chs{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
 .sh-ch{display:inline-flex;align-items:center;gap:9px;padding:6px 14px 6px 6px;border-radius:14px;border:2px solid transparent;color:var(--sh-sub);font-weight:700;font-size:14px;transition:background .2s var(--ease-soft)}
@@ -3904,7 +3905,7 @@ document.documentElement.classList.toggle('phone-land', phoneOnly() && phoneLand
 </script>
 <div class="shell">
   <header class="top">
-    <span class="logo" id="logo">Fechner</span>
+    <span class="logo" id="logo">Fechner<span class="kx" data-i18n-skip>× <b>KAIST</b></span></span>
     <div class="sh-ver" hidden style="display:none"><div class="sh-mn"><button type="button" class="tbtn ver-b" id="ver" aria-haspopup="true" aria-expanded="false" data-i18n-skip></button><div class="sh-menu ver-m" id="ver-menu" hidden data-i18n-skip></div></div>
       <button type="button" class="tbtn" id="ver-talk" data-i18n-skip></button></div>
     <nav class="sh-chs" aria-label="데모 순서">
@@ -8348,6 +8349,7 @@ const I18N_EN = {
 "상담사 대시보드 · 학생상담센터 · 회기 전 확인용": "Counselor dashboard · student counseling center · pre-session review",
 "상담": "Counseling",
 "OO대학교 학생상담센터": "OO University Student Counseling Center",
+"KAIST 마인드 케어 & 성장센터": "KAIST Mind Care & Growth Center",
 "학생상담센터": "Student Counseling Center",
 "역할": "Role",
 "상담사": "Counselor",
@@ -10006,14 +10008,17 @@ const IC = {
 };
 /* 앱 모노그램 — 로고 대신 글자와 색만 */
 const APPS = {
-  naver: ['N', '', '네이버지도'], gmail: ['M', '', '지메일'], lms: ['L', '', 'LMS'], routine: ['루', '', '마이루틴'],
+  naver: ['N', '', '네이버지도'], gmail: ['M', '', '지메일'], lms: ['K', '', 'KLMS'], portal: ['K', '', 'KAIST Portal'], routine: ['루', '', '마이루틴'],
   msg: ['톡', '', '카카오톡'], albamon: ['알', '', '알바몬'], linkedin: ['in', '', '링크드인'], alarmy: ['A', '', '알라미'],
   fetch: ['페', 'var(--fetch)', '페치'], visit: ['진', 'var(--doc)', '진료'], baemin: ['배', '', '배달의민족'], insta: ['I', '', '인스타그램'], youtube: ['Y', '', '유튜브'], gcal: ['31', '', 'Google 캘린더'], acal: ['1', '', 'Apple 캘린더'], ncal: ['31', '', '네이버 캘린더'], timetree: ['T', '', '타임트리'], everytime: ['에', '', '에브리타임'], notioncal: ['31', '', 'Notion 캘린더'],
   clinic: ['똑', '', '똑닥'], ride: ['T', '', '카카오 T'], run: ['N', '', '나이키 런 클럽'], bike: ['T', '', '카카오 T 바이크'], music: ['멜', '', '멜론'], hue: ['h', '', '필립스 휴'], grocery: ['쿠', '', '쿠팡'], pharm: ['C', '', 'CVS'],
   sms: ['문', '', '문자'], kmap: ['K', '', '카카오맵'], nmail: ['N', '', '네이버 메일'], alba2: ['천', '', '알바천국'], saramin: ['사', '', '사람인'], clock: ['시', '', '시계'], kurly: ['K', '', '컬리'], chatgpt: ['G', '', 'ChatGPT'], claude: ['C', '', 'Claude'], gemini: ['G', '', 'Gemini']
 };
 /* 실제 앱 아이콘. 페치·진료는 우리 것이라 SVG */
-if (I18N.lang === 'en') { APPS.lms[2] = 'Canvas'; Object.assign(APPS, { sms: ['W', '', 'WhatsApp'], kmap: ['W', '', 'Waze'], nmail: ['O', '', 'Outlook'], alba2: ['S', '', 'Snagajob'], saramin: ['G', '', 'Glassdoor'], kurly: ['A', '', 'Amazon'] }); }   // 영어 보기 — 같은 역할의 미국 앱
+/* 발표판: KAIST 연동 앱 — 실제 로고 파일이 아니라 비슷하게 그린 SVG */
+ICON.portal = "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'><rect width='96' height='96' rx='22' fill='%233F8EF5'/><rect x='27' y='22' width='42' height='15' fill='none' stroke='white' stroke-width='6'/><text x='48' y='70' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='21' fill='white'>KAIST</text></svg>";
+ICON.lms = "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'><rect width='96' height='96' rx='22' fill='white'/><rect x='.5' y='.5' width='95' height='95' rx='21.5' fill='none' stroke='%23E5E5E5'/><path d='M27 22c8-3 15-2 21 3c6-5 13-6 21-3v24c-8-3-15-2-21 3c-6-5-13-6-21-3z' fill='%234A8FE7'/><text x='48' y='74' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='21' fill='%23173FC2'>KAIST</text></svg>";
+if (I18N.lang === 'en') { Object.assign(APPS, { sms: ['W', '', 'WhatsApp'], kmap: ['W', '', 'Waze'], nmail: ['O', '', 'Outlook'], alba2: ['S', '', 'Snagajob'], saramin: ['G', '', 'Glassdoor'], kurly: ['A', '', 'Amazon'] }); }   // 영어 보기 — 같은 역할의 미국 앱
 const appIcon = (k, cls = '') => ICON[k] ? `<img class="ai ${cls}" src="${ICON[k]}" alt="${APPS[k][2]}">` : `<span class="ai own ${cls}" style="background:${APPS[k][1]}" role="img" aria-label="${APPS[k][2]}">${k === 'visit' ? I.visit : I.spark}</span>`;
 /* 마스코트 페치 — 걱정돌. 위가 좁고 바닥이 평평한 보라 조약돌, 배 아래쪽에 엄지 홈. 표정은 상태에서 온다.
    3D 상태(듣기 · 말하기 · 숨쉬기 · 전화 걸기 · 가져오기)는 2D에서 가장 가까운 얼굴로 그린다 */
@@ -12547,8 +12552,10 @@ const WORKS = [
   { id: 'absent', app: 'gmail', title: '교수님께 결석 메일 보내기', sub: '초안은 페치가 써 뒀어요', score: () => 0, steps: ['초안', '보내기'],
     draft: { to: '통계방법론 담당 교수님', subject: '오늘 통계방법론 결석 안내', body: '교수님, 안녕하세요. 통계방법론 수강생 이수아입니다.\n오늘 몸이 좋지 않아 수업에 참석하지 못할 것 같습니다.\n수업 자료는 따로 챙겨 보겠습니다. 죄송합니다.',
       bodyEn: 'Dear Professor,\nThis is Sua Lee from Statistical Methods.\nI\'m not feeling well today and won\'t be able to make it to class.\nI\'ll catch up on the materials. I\'m sorry for the trouble.' }, doneTxt: () => '결석 메일을 보냈어요', cele: ['결석 메일을 보냈어요', '오늘은 쉬어도 돼요. 다음 수업에 다시 같이 해 봐요.'] },
-  { id: 'lms', app: 'lms', title: '과제 마감 확인하고 오늘 할 일 하나 만들기', sub: '무들 · 마이루틴', score: m => 6, steps: ['마감 보기', '루틴 만들기'],
-    opts: [['신경과학특론 과제 3', '9/19 토 23:59 · 남은 일 2'], ['통계방법론 퀴즈', '9/22 화 · 아직 여유'], ['논문 세미나 발표', '9/26 토']], pick: 0, doneTxt: p => `「${p} 30분」 루틴을 만들었어요`, cele: ['오늘 할 일이 생겼어요', '30분만이에요. 다 못 해도 시작한 것으로 완료예요.'] },
+  { id: 'portal', app: 'portal', title: 'KAIST Portal 열고 공지 하나 확인하기', sub: '학사 공지 · 상담센터 예약', score: m => 10.5, steps: ['공지 보기', '확인'],
+    opts: [['학사 공지', '12/4 금 · 기말고사 시간표 확정'], ['마인드 케어 & 성장센터', '12/1 화 10:00 상담 예약'], ['장학 공지', '12/7 월 마감 · 서류 1개']], doneTxt: p => `「${p}」 확인했어요`, cele: ['공지를 확인했어요', '오늘은 이것만으로 충분해요.'] },
+  { id: 'lms', app: 'lms', title: 'KLMS 과제 확인하고 오늘 할 일 하나 만들기', sub: 'KLMS · 마이루틴', score: m => 11, steps: ['마감 보기', '루틴 만들기'],
+    opts: [['신경과학특론 과제 3', '12/2 수 23:59 · 남은 일 2'], ['통계방법론 퀴즈', '12/5 토 · 아직 여유'], ['논문 세미나 발표', '12/9 수']], pick: 0, doneTxt: p => `「${p} 30분」 루틴을 만들었어요`, cele: ['오늘 할 일이 생겼어요', '30분만이에요. 다 못 해도 시작한 것으로 완료예요.'] },
   { id: 'friend', app: 'msg', title: '연락 안 한 친구에게 안부 한 줄', sub: '이름만 고르면 문장은 페치가', score: m => (m.flags.less ? 7 : 5), steps: ['고르기', '보내기'],
     opts: [['민서', '마지막 대화 6주 전'], ['현우', '마지막 대화 3주 전'], ['예진', '같이 수영 다녔어요']], draftOf: p => I18N.lang === 'en' ? `Hey ${I18N.tx(p)}, how have you been? You just came to mind. Want to meet up for a bit this week?` : `${josaKo(p, '아/야')}, 요즘 어떻게 지내? 갑자기 생각나서. 이번 주에 잠깐 볼래?`, doneTxt: p => `${p}에게 보냈어요`, cele: ['안부를 보냈어요', '답이 없어도 괜찮아요. 보낸 것으로 완료예요.'] },
   { id: 'alba', app: 'albamon', title: '집 근처 단기 알바 3개 보기', sub: '걸어갈 수 있는 곳만', score: m => 3, steps: ['보기', '관심 저장'],
@@ -12566,7 +12573,7 @@ const WORKS = [
   { id: 'agenda', app: 'visit', title: '선생님께 물어볼 것 정리하기', sub: '이번 주 기록에서 뽑아요', score: m => (m.med.fx.length ? 7 : 4), steps: ['초안', '담기'], doneTxt: () => '질문 2개를 담았어요', cele: ['질문을 담아 뒀어요', '진료 탭에서 언제든 고칠 수 있어요.'] }
 ];
 const wTitle = w => typeof w.title === 'function' ? w.title() : w.title;
-const SHORT = { help: '번호 보기', absent: '교수님께 결석 메일', out: '나갈 곳 하나 고르기', mail: '교수님께 미팅 메일', lms: '과제 마감 확인하기', friend: '친구에게 안부 한 줄', alba: '집 근처 단기 알바 보기', job: '이직 공고 3개 요약', alarm: '내일 기상 알람 맞추기', light: '내일 아침 조명 맞추기', grocery: '늘 사던 장바구니', phone: '휴대폰 내려놓기 알림', med: '복약 알림 옮기기', agenda: '선생님께 물어볼 것 정리' };
+const SHORT = { help: '번호 보기', absent: '교수님께 결석 메일', out: '나갈 곳 하나 고르기', mail: '교수님께 미팅 메일', lms: 'KLMS 과제 확인하기', portal: 'KAIST Portal 공지 확인', friend: '친구에게 안부 한 줄', alba: '집 근처 단기 알바 보기', job: '이직 공고 3개 요약', alarm: '내일 기상 알람 맞추기', light: '내일 아침 조명 맞추기', grocery: '늘 사던 장바구니', phone: '휴대폰 내려놓기 알림', med: '복약 알림 옮기기', agenda: '선생님께 물어볼 것 정리' };
 /* ── 고정 일정 — 집 · 수업 · 일 · 루틴. 학기·직장이 바뀌기 전까지 그대로 둔다.
    늦을 것 같으면 알림 → 10분 뒤 「일정 전화」(개입 보기). 결과는 지킴 · 늦음 · 쉬어 감 · 예외로만 남기고 실패라고 부르지 않는다.
    이름은 anc — 페치의 하루 기준점(agAnchors)과는 다른 것 ── */
@@ -12920,7 +12927,7 @@ function planOf(m, t) {
 }
 const rowIcon = x => x.ico ? `<span class="ic" style="color:var(--ink2)">${I[x.ico]}</span>` : x.app ? appIcon(x.app, 's22') : KIND_ICO[x.kind] ? `<span class="ic" style="color:${KIND_ICO[x.kind][1]}">${I[KIND_ICO[x.kind][0]]}</span>` : appIcon('fetch', 's22');
 /* ── 페치 「일」 — 다음 한 가지. 하루 전체는 접어 둔다 (우울증: 선택지를 줄이고 쉬기를 같은 무게로) ── */
-const WORK_MINS = { absent: 2, out: 10, mail: 5, lms: 10, friend: 2, alba: 5, job: 5, alarm: 1, phone: 1, med: 1, agenda: 5 };
+const WORK_MINS = { portal: 2, absent: 2, out: 10, mail: 5, lms: 10, friend: 2, alba: 5, job: 5, alarm: 1, phone: 1, med: 1, agenda: 5 };
 function nextSteps(m) {
   const out = [], seen = new Set(), now = m.now, sug = m.agent.suggestion;
   if (now && now.btn) { out.push({ k: `지금 할 것${now.minsUntil > 0 ? ' · ' + untilKo(now.h) : ''}`, title: now.verdict, sub: now.quiet, act: now.btn.act, label: now.btn.label }); seen.add(now.btn.act); }
@@ -13012,7 +13019,7 @@ const SAID_STEPS = {
 const SAID_FIVE = { alba: ['공고 3개만 같이 봐요', 'Look at three posts with me'], job: ['공고 3개만 같이 봐요', 'Look at three posts with me'], lms: ['뼈대 3줄만 같이 써요', 'Write a three-line outline with me'], mail: ['초안만 같이 읽어요', 'Read the draft with me'], friend: ['보낼 한 줄만 같이 골라요', 'Pick the one line with me'], out: ['갈 곳과 시간만 같이 정해요', 'Decide where and when with me'], alarm: ['알람 하나만 같이 맞춰요', 'Set one alarm with me'] };
 const SAID_SEED = () => [{ id: 'alba', wk: 'alba', noun: ['주말 알바', 'weekend part-time job'], say: '금요일까지 주말 알바 하나 알아볼게요', sayEn: "I'll look into a weekend part-time job by Friday", src: 'call', at: U(9, 13), due: U(9, 18), st: 'wait' }];
 /* LMS 마감 — 이틀 남았는데 손대지 않았을 때만 기억한다. 캘린더를 할 일 목록으로 옮겨 오지 않는다 */
-const SAID_LMS = [{ id: 'hw3', wk: 'lms', noun: ['과제 3', 'assignment 3'], say: '신경과학특론 과제 3 · 9/19 (토) 23:59 마감', sayEn: 'Advanced Neuroscience assignment 3 · due 9/19 (Sat) 23:59', src: 'lms', due: U(9, 19) }];
+const SAID_LMS = [{ id: 'hw3', wk: 'lms', noun: ['과제 3', 'assignment 3'], say: '신경과학특론 과제 3 · 12/2 (수) 23:59 마감', sayEn: 'Advanced Neuroscience assignment 3 · due 12/2 (Wed) 23:59', src: 'lms', due: U(9, 19) }];
 /* 지난 4주 — 개수와 도움 단계만 선생님께 간다 */
 const SAID_HIST = [
   { wk: 'friend', src: 'call', at: U(8, 22), go: U(8, 24), lvl: 3 }, { wk: 'lms', src: 'lms', at: U(8, 27), go: U(8, 28), lvl: 2 },
@@ -14536,7 +14543,7 @@ function renderAll() { renderP(); renderDoc(); }
    ═════════════════════════════════════════════════════════════════════ */
 const CO_DAY = U(9, 18), CO_NOW = 9 * 60 + 12;   // 센터 화면의 지금 — 학생 앱(9/17 저녁)의 다음 날 아침
 const RC = { phq: 6, gad: 4 }, NOT_AFTER = 4;     // 신뢰할 만한 변화(접수와 견줘) · 이 회기 수부터 접수보다 낮지 않으면 「기대만큼 안 나아짐」
-const CO_IDS = ['sua', 'jh', 'mj', 'jw', 'sh'], CO_ORG = 'OO대학교 학생상담센터';
+const CO_IDS = ['sua', 'jh', 'mj', 'jw', 'sh'], CO_ORG = 'KAIST 마인드 케어 & 성장센터';
 const DOW_E = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const coD = t => `${md(t)} (<span data-en="${DOW_E[new Date(t).getUTCDay()]}">${dow(t)}</span>)`;
 /* 담당 학생 — 척도 배열은 [접수, 1회기 전, 2회기 전, …]. 이수아의 오늘(5회기) 전 값은 학생 앱의 상담 준비(체크 단계)에서 들어온다 */
@@ -18838,7 +18845,7 @@ function capIntro(en) {
     [CH[2][en], KE('상담 전에 달라진 것만 1분 안에 봐요.', 'Before the session, the counselor sees only what changed, in under a minute.')]];
   return `<div class="cap intro">${capEb(`${KE('시작하기', 'Start here')} · 1 / ${STORY.length}`)}
     <h2>${KE('상담과 상담 사이,<br>사라지는 시간을 남겨요', 'Keeping the time<br>between sessions')}</h2>
-    <div class="cap-who"><i>${KE('수아', 'Sua')}</i><div><b>${esc(coName('sua'))} · ${KE('대학원 2년', 'grad student, year 2')}</b><span>${KE(`학생상담센터에서 상담 중 · 다음 상담 ${md(CO_DAY)} (내일)`, `In counseling at the student center · next session ${md(CO_DAY)} (tomorrow)`)}</span></div></div>
+    <div class="cap-who"><i>${KE('수아', 'Sua')}</i><div><b>${esc(coName('sua'))} · ${KE('대학원 2년', 'grad student, year 2')}</b><span>${KE(`KAIST 상담센터에서 상담 중 · 다음 상담 ${md(CO_DAY)} (내일)`, `In counseling at the KAIST center · next session ${md(CO_DAY)} (tomorrow)`)}</span></div></div>
     <ol class="cap-three">${it.map(([t, s], i) => `<li><i>${i + 1}</i><div><b>${esc(t)}</b><span>${esc(s)}</span></div></li>`).join('')}</ol>
     <button type="button" class="cap-go" id="st-start">${KE('시작하기', 'Start')}${CAP_I.next}</button>
     <p class="cap-hint"><kbd>←</kbd><kbd>→</kbd> ${KE('방향키로도 넘겨요 · 언제든 직접 눌러 봐도 돼요', 'Arrow keys work too · tap anything at any time')}</p>
