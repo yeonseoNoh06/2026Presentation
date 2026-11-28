@@ -3968,7 +3968,7 @@ document.documentElement.classList.toggle('phone-land', phoneOnly() && phoneLand
    관문   = 최근 구간 커버리지 70% 미만이면 수치를 내지 않는다 · 결측은 사유 코드로 남긴다(대치 없음)
    이탈   = 같은 방향으로 사흘 이상 이어진 날만 「범위 밖」으로 표시
    ═════════════════════════════════════════════════════════════════════ */
-const DAY = 864e5, U = (m, d) => Date.UTC(2026, m - 1, d);
+const DAY = 864e5, SHIFT = 74, U = (m, d) => Date.UTC(2026, m - 1, d + SHIFT);   // 발표판: 시연 날짜를 74일 뒤로 — 상담이 9/18 → 12/1(화)
 const TODAY = U(9, 17), NOW_MIN = 20 * 60 + 48;
 const K = 1.4826, BAND = 2, COVER_MIN = .7;
 const md = t => { const d = new Date(t); return `${d.getUTCMonth() + 1}/${d.getUTCDate()}`; };
