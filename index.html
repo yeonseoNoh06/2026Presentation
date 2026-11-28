@@ -4406,7 +4406,7 @@ const FRESH = () => ({ view: 'app', story: { step: 0, mode: 'guide' }, tab: 'tod
   works: {}, said: null, saidLog: [], appPref: {}, chat: [], fetchMode: 'work', fetchView: 'home', askId: null, threads: null, emo: null, ema: null, recDay: null, planDay: 'today', aligned: null, task: null, habits: ['baemin', 'insta', 'youtube'], links: {}, routines: [], saved: [], alarm: null, phoneRem: false, workPick: null,
   skipToday: [], restDay: null, nextPick: 0, dayOpen: false, hideNums: false,
   prep: { step: 1, ok: [], hide: [], topics: [], note: '', fx: [], skipWhy: null, approvedAt: null }, visitHide: [], visitFx: [], visitSkipWhy: null,
-  attend: { clinic: { st: 'on', every: 28 }, center: { st: 'on', every: 7, of: 12 }, linked: false }, prepCo: null, scaleLog: [],   // 다니는 곳 · 상담 준비 · 보낸 체크(척도)
+  attend: { clinic: { st: 'none', every: 28 }, center: { st: 'on', every: 7, of: 12 }, linked: false }, prepCo: null, scaleLog: [],   // 다니는 곳 · 상담 준비 · 보낸 체크(척도)
   measure: { ans: ['mood', 'worry', 'sleep'], age: '20' },   // 「요즘 가장 힘든 것」과 연령대 — 체크 묶음을 정한다
   meetLog: {},   // 만남 기록 — 'center:<날짜>' → { st: kept · late · missed, min, why, share, rebook }
   callAsk: [],
@@ -18430,7 +18430,7 @@ const PN = {
     w: [['무기력한 날에는 고를 것이 많을수록 아무것도 못 해요. 화면이 하나만 권해요.', 'On a low-energy day, more choices mean nothing gets done. The screen suggests just one.'],
       ['기록이 자동이라 앱을 열지 않은 날에도 진료 사이의 시간이 남아요.', 'Because recording is automatic, the time between visits is kept even on days the app stays closed.']],
     x: ['첫 카드의 버튼을 눌러 보세요.', 'Tap the button on the first card.'] },
-  between: { t: ['치료 사이', 'Between care'],
+  between: { t: ['상담 사이', 'Between sessions'],
     d: [['다니는 곳에 맞춰 이름이 바뀌어요. 진료만 다니면 「진료 사이」, 상담만 다니면 「상담 사이」, 둘 다 다니면 「치료 사이」예요. 설정의 「다니는 곳」에서 진료와 상담마다 다니는 중 · 쉬는 중 · 마침 · 안 다님과 주기(매주 · 격주 · 4주)를 바꿔 볼 수 있어요. 쉬거나 마친 곳은 다음 만남 카드에 한 줄로 남고, 점수 기록도 그대로예요.', 'The name follows where the person goes: "Between visits" for a clinic only, "Between sessions" for counseling only, "Between care" for both. Under "Where you go" in settings, each place can be attending, on a break, finished or none, with a weekly, every-two-weeks or four-weekly rhythm. A paused or finished place stays as one line on the next-appointment card, and its scores stay too.'],
       ['맨 위는 다음 만남이에요. 가장 가까운 만남을 크게 보여 주고, 준비는 선생님별로 따로 해요. 연계 기관에서 진료 바로 뒤에 상담을 받는 날은 두 줄로 나란히 보여요.', 'The top card is the next appointment. The nearest one is shown large, and each clinician gets their own prep. On days when a linked clinic holds a session right after the visit, both appear side by side.'],
       ['그 아래 상태 흐름은 척도마다 한 줄이에요. 진료와 상담에서 적은 점수, 그리고 2주 체크가 시간축 하나에 이어지고, 약을 바꾼 날과 오늘이 표시돼요. 머리에는 다음 체크 날짜가 있어요.', 'Below it, the status trend has one line per scale. Scores from visits, sessions and the two-weekly check run on one timeline, with the medication change and today marked. The header shows when the next check is.']],
@@ -18766,7 +18766,7 @@ function pnKey() {
    안내: 카드에는 제목 · 한두 문장 · 눌러 보기만 두고, 나머지와 「왜」는 펼치기 뒤에 둔다(설명은 대상 바로 옆, 하나만).
    발표: 청중 화면에는 제목만, 메모 전체는 notes.html 창으로 보낸다(BroadcastChannel). 끄기: 장 표시만.
    단계는 화면 상태만 맞춘다 — 기존 setView · S.tab · S.stack · playNudge · CO()를 그대로 쓴다. */
-const CH = [['수아의 하루', "Sua's day"], ['페치가 먼저 다가가요', 'Fetch reaches out first'], ['선생님이 보는 것', 'What the clinician sees']];
+const CH = [['수아의 하루', "Sua's day"], ['페치가 먼저 다가가요', 'Fetch reaches out first'], ['상담사가 보는 것', 'What the counselor sees']];
 const CAP_MODES = [['guide', '안내', 'Guide', '단계마다 화면 옆에 설명 카드', 'A caption card beside each screen'],
   ['present', '발표', 'Present', '청중 화면엔 제목만, 메모는 별도 창', 'Titles only on screen, notes in a separate window'],
   ['off', '끄기', 'Off', '설명 없이 화면만', 'Screens only, no captions']];
@@ -18833,10 +18833,10 @@ const capEb = t => `<div class="cap-eb"><i class="dot"></i>${t}</div>`;
 function capIntro(en) {
   const P = M0().P, dl = Math.round((P.next - TODAY) / DAY);
   const it = [[CH[0][en], KE('폰이 잠 · 활동 · 이동을 평소와 견주고, 앱은 오늘 할 것 하나만 권해요.', 'The phone compares sleep, activity and movement with her usual; the app suggests just one thing for today.')],
-    [CH[2][en], KE('진료 전에 달라진 것만 1분 안에 봐요.', 'Before the visit, the clinician sees only what changed, in under a minute.')]];
+    [CH[2][en], KE('상담 전에 달라진 것만 1분 안에 봐요.', 'Before the session, the counselor sees only what changed, in under a minute.')]];
   return `<div class="cap intro">${capEb(`${KE('시작하기', 'Start here')} · 1 / ${STORY.length}`)}
-    <h2>${KE('진료와 진료 사이,<br>사라지는 시간을 남겨요', 'Keeping the time<br>between visits')}</h2>
-    <div class="cap-who"><i>${KE('수아', 'Sua')}</i><div><b>${esc(coName('sua'))} · ${KE('대학원 2년', 'grad student, year 2')}</b><span>${KE(`우울로 외래 진료 중 · 다음 진료 ${md(P.next)} (D-${dl})`, `In outpatient care for depression · next visit ${md(P.next)} (in ${dl} days)`)}</span></div></div>
+    <h2>${KE('상담과 상담 사이,<br>사라지는 시간을 남겨요', 'Keeping the time<br>between sessions')}</h2>
+    <div class="cap-who"><i>${KE('수아', 'Sua')}</i><div><b>${esc(coName('sua'))} · ${KE('대학원 2년', 'grad student, year 2')}</b><span>${KE(`학생상담센터에서 상담 중 · 다음 상담 ${md(CO_DAY)} (내일)`, `In counseling at the student center · next session ${md(CO_DAY)} (tomorrow)`)}</span></div></div>
     <ol class="cap-three">${it.map(([t, s], i) => `<li><i>${i + 1}</i><div><b>${esc(t)}</b><span>${esc(s)}</span></div></li>`).join('')}</ol>
     <button type="button" class="cap-go" id="st-start">${KE('시작하기', 'Start')}${CAP_I.next}</button>
     <p class="cap-hint"><kbd>←</kbd><kbd>→</kbd> ${KE('방향키로도 넘겨요 · 언제든 직접 눌러 봐도 돼요', 'Arrow keys work too · tap anything at any time')}</p>
@@ -18874,7 +18874,7 @@ function capNdFoot(mode) {
 }
 /* 발표자 창으로 보내는 한 장 — 같은 PN을 쓴다 */
 function capData(k, intro, en) {
-  if (intro) return { t: KE('진료와 진료 사이, 사라지는 시간을 남겨요', 'Keeping the time between visits'), d: [KE('수아를 소개하고 두 화면을 짚어 줘요.', 'Introduce Sua and point out the two screens.'), ...[CH[0], CH[2]].map((c, j) => `${j + 1}. ${c[en]}`)], w: [], x: '' };
+  if (intro) return { t: KE('상담과 상담 사이, 사라지는 시간을 남겨요', 'Keeping the time between sessions'), d: [KE('수아를 소개하고 두 화면을 짚어 줘요.', 'Introduce Sua and point out the two screens.'), ...[CH[0], CH[2]].map((c, j) => `${j + 1}. ${c[en]}`)], w: [], x: '' };
   const sc = S.view === 'nudge' && ND.sel && SC(ND.sel), n = sc ? PN['nd-' + ND.sel] : PN[k] || PN.today;
   if (sc && !n) return { t: sc.t, d: [sc.s], w: [], x: '' };
   return { t: n.t[en], d: n.d.map(p => p[en]), w: (n.w || []).map(p => p[en]), x: n.x ? n.x[en] : '' };
