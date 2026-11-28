@@ -3909,8 +3909,8 @@ document.documentElement.classList.toggle('phone-land', phoneOnly() && phoneLand
       <button type="button" class="tbtn" id="ver-talk" data-i18n-skip></button></div>
     <nav class="sh-chs" aria-label="데모 순서">
       <button type="button" class="sh-ch" id="vw-app" data-i18n-skip><b>1</b><span></span></button>
-      <button type="button" class="sh-ch" id="vw-nudge" data-i18n-skip><b>2</b><span></span></button>
-      <button type="button" class="sh-ch" id="vw-doctor" data-i18n-skip><b>3</b><span></span></button>
+      <button type="button" class="sh-ch" id="vw-nudge" data-i18n-skip hidden style="display:none"><b>2</b><span></span></button>
+      <button type="button" class="sh-ch" id="vw-doctor" data-i18n-skip><b>2</b><span></span></button>
       <span class="sh-stp"><button type="button" id="st-prev"></button><span id="st-n" class="num" aria-live="polite"></span><button type="button" id="st-next"></button></span>
     </nav>
     <div class="sh-tr">
@@ -18788,10 +18788,8 @@ function stHi() {
 const STORY = [
   { ch: 0, k: 'today', intro: true, go: stApp('today') },
   { ch: 0, k: 'today', go: stApp('today') },
-  { ch: 0, k: 'fx-home', go: stApp('fetch') },
   { ch: 0, k: 'between', go: stApp('between') },
   { ch: 0, k: 's-rhythm', go: stApp('today', [{ name: 'rhythm' }]) },
-  ...['anchor', 'walk', 'letter', 'lockcall', 'quiet'].map(id => ({ ch: 1, k: 'nd-' + id, go: stNd(id) })),
   { ch: 2, k: () => coOn() ? 'co-today' : 'doc-pre', go: stDoc('today'), hi: stHi,
     link: () => coOn() ? KE('수아가 앱에서 한 실천과 상담에 가져갈 질문이 이 줄에 붙어요.', 'What Sua practiced in the app and the question she is bringing sit on this row.')
       : KE('수아의 데일리콜과 생활 신호가 진료 전 요약으로 이어져요.', "Sua's daily calls and life signals carry into the pre-visit summary.") },
@@ -18835,7 +18833,6 @@ const capEb = t => `<div class="cap-eb"><i class="dot"></i>${t}</div>`;
 function capIntro(en) {
   const P = M0().P, dl = Math.round((P.next - TODAY) / DAY);
   const it = [[CH[0][en], KE('폰이 잠 · 활동 · 이동을 평소와 견주고, 앱은 오늘 할 것 하나만 권해요.', 'The phone compares sleep, activity and movement with her usual; the app suggests just one thing for today.')],
-    [CH[1][en], KE('앱을 열지 않은 날에도 페치가 알림과 전화로 한 걸음을 권해요.', 'Even on days she never opens the app, Fetch reaches out with a notification or a call.')],
     [CH[2][en], KE('진료 전에 달라진 것만 1분 안에 봐요.', 'Before the visit, the clinician sees only what changed, in under a minute.')]];
   return `<div class="cap intro">${capEb(`${KE('시작하기', 'Start here')} · 1 / ${STORY.length}`)}
     <h2>${KE('진료와 진료 사이,<br>사라지는 시간을 남겨요', 'Keeping the time<br>between visits')}</h2>
@@ -18877,7 +18874,7 @@ function capNdFoot(mode) {
 }
 /* 발표자 창으로 보내는 한 장 — 같은 PN을 쓴다 */
 function capData(k, intro, en) {
-  if (intro) return { t: KE('진료와 진료 사이, 사라지는 시간을 남겨요', 'Keeping the time between visits'), d: [KE('수아를 소개하고 세 화면을 짚어 줘요.', 'Introduce Sua and point out the three screens.'), ...CH.map((c, j) => `${j + 1}. ${c[en]}`)], w: [], x: '' };
+  if (intro) return { t: KE('진료와 진료 사이, 사라지는 시간을 남겨요', 'Keeping the time between visits'), d: [KE('수아를 소개하고 두 화면을 짚어 줘요.', 'Introduce Sua and point out the two screens.'), ...[CH[0], CH[2]].map((c, j) => `${j + 1}. ${c[en]}`)], w: [], x: '' };
   const sc = S.view === 'nudge' && ND.sel && SC(ND.sel), n = sc ? PN['nd-' + ND.sel] : PN[k] || PN.today;
   if (sc && !n) return { t: sc.t, d: [sc.s], w: [], x: '' };
   return { t: n.t[en], d: n.d.map(p => p[en]), w: (n.w || []).map(p => p[en]), x: n.x ? n.x[en] : '' };
@@ -18886,7 +18883,7 @@ const NB = typeof BroadcastChannel === 'function' ? new BroadcastChannel('fechne
 let capLast = '', capLastK = '', capT = 0;
 function capRender(force) {
   const mode = stMode(), en = I18N.lang === 'en' ? 1 : 0, vi = Math.max(0, VIEWS.indexOf(S.view)), N = STORY.length, i = S.story.step, st = STORY[i] || STORY[0], k = pnKey();
-  VIEWS.forEach((v, j) => { const b = $('#vw-' + v); b.setAttribute('aria-current', j === vi ? 'step' : 'false'); b.classList.toggle('done', j < vi); b.querySelector('b').innerHTML = j < vi ? I.check : String(j + 1); });
+  VIEWS.forEach((v, j) => { const b = $('#vw-' + v); b.setAttribute('aria-current', j === vi ? 'step' : 'false'); b.classList.toggle('done', j < vi); b.querySelector('b').innerHTML = j < vi ? I.check : String(j === 2 ? 2 : j + 1); });   // 발표판: 2장(페치)을 숨겨서 3장을 2로 보여 줘요
   $('#st-n').textContent = `${i + 1} / ${N}`; $('#st-prev').disabled = i <= 0; $('#st-next').disabled = i >= N - 1;
   $('#prog').style.width = ((i + 1) / N * 100).toFixed(1) + '%';
   $('#cap-mode').textContent = `${KE('설명', 'Notes')} · ${CAP_MODES.find(x => x[0] === mode)[1 + en]}`;
