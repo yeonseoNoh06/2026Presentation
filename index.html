@@ -3905,7 +3905,7 @@ document.documentElement.classList.toggle('phone-land', phoneOnly() && phoneLand
 <div class="shell">
   <header class="top">
     <span class="logo" id="logo">Fechner</span>
-    <div class="sh-ver"><div class="sh-mn"><button type="button" class="tbtn ver-b" id="ver" aria-haspopup="true" aria-expanded="false" data-i18n-skip></button><div class="sh-menu ver-m" id="ver-menu" hidden data-i18n-skip></div></div>
+    <div class="sh-ver" hidden style="display:none"><div class="sh-mn"><button type="button" class="tbtn ver-b" id="ver" aria-haspopup="true" aria-expanded="false" data-i18n-skip></button><div class="sh-menu ver-m" id="ver-menu" hidden data-i18n-skip></div></div>
       <button type="button" class="tbtn" id="ver-talk" data-i18n-skip></button></div>
     <nav class="sh-chs" aria-label="데모 순서">
       <button type="button" class="sh-ch" id="vw-app" data-i18n-skip><b>1</b><span></span></button>
@@ -4439,10 +4439,11 @@ const VERS = [
 ];
 // Decided on 2026-11-08: the demo opens on Group room, and Base stays to compare.
 // The clinic link (care) was dropped the same day. Its code stays in the version script, but no version turns it on
-const VER_DEC = 'group';
+const VER_DEC = 'base';   // 발표판: 모임 방 없이 기본만
 if (S.verDec !== VER_DEC) { S.ver = VER_DEC; S.verDec = VER_DEC; if (S.vtagOff === false) delete S.vtagOff; }   // a state saved before the decision opens on it once; a version picked after it stays. An old "show tags" was the old default, so it gives way
 if (!VERS.some(x => x.id === S.ver)) S.ver = VER_DEC;   // Clinic link and Both no longer exist
 { const v = new URLSearchParams(location.search).get('v'); if (VERS.some(x => x.id === v)) S.ver = v; }
+S.ver = 'base';   // 발표판: 모임 탭은 어떤 주소로 열어도 나오지 않게
 const VER = () => VERS.find(x => x.id === S.ver) || VERS.find(x => x.id === VER_DEC);
 const verOn = f => VER().f.includes(f);
 /* 다니는 곳 — 진료(정신과)와 상담(센터) 각각 st: on(다니는 중) · paused(쉬는 중 · 그만둠) · ended(마침) · none(안 다님), every: 며칠마다.
@@ -10899,28 +10900,28 @@ function enrichAgent(m) {
    보류(PARK)한 기능은 지우지 않고 입구만 닫는다 — 되돌릴 때는 값을 false로
    ═════════════════════════════════════════════════════════════════════ */
 const PARK = { coins: true, weather: true, envelope: true, amCurve: true, emotion: true, habits: true, rel: true };
-const TABS = [['today', '오늘', 'today'], ['fetch', '페치', 'fetch'], ['between', '진료 사이', 'rhythm']];
+const TABS = [['today', '오늘', 'today'], ['rhythm', '리듬', 'rhythm'], ['fetch', '페치', 'fetch'], ['between', '진료 사이', 'visit']];   // 발표판: 리듬을 탭으로
 /* 셋째 탭 이름은 다니는 곳을 따른다 — 진료만 「진료 사이」 · 상담만 「상담 사이」 · 둘 다 「치료 사이」. 바뀌면 탭 바를 새로 짓는다 */
 function attendSync() { const t = TABS.find(x => x[0] === 'between'), n = betweenName(); if (!t || t[1] === n) return; t[1] = n; const tb = $('#tabbar'); if (tb) { tb.dataset.built = ''; tb.innerHTML = ''; } }
 const M0 = () => model('sua');
 let navDir = 'tab';
 const push = (name, arg) => { S.stack.push({ name, arg }); save(); navDir = 'push'; renderP(); };
 const pop = () => { S.stack.pop(); save(); navDir = 'pop'; renderP(); };
-const goTab = k => { if (k === 'rhythm') k = 'between'; if (k === 'visit') { S.tab = 'between'; S.stack = [{ name: 'prep' }]; save(); navDir = 'push'; renderP(); return; }
+const goTab = k => { if (k === 'visit') { S.tab = 'between'; S.stack = [{ name: 'prep' }]; save(); navDir = 'push'; renderP(); return; }
   if (k === 'fetch' && S.tab === 'fetch' && S.fxMode && S.fxMode !== 'home') S.fxMode = 'home';   // 페치 탭을 다시 누르면 홈으로
   S.tab = k; S.stack = []; if (k !== 'fetch') { S.task = null; S.dayOpen = false; S.fxMenu = false; S.fxPlus = false; } save(); navDir = 'tab'; renderP(); };
 /* 페치 대화 — 페치 탭의 채팅으로 */
 const fetchOpen = () => fxGo('chat');
 const SCREENS = { step: () => pStep, stepgo: () => pStepGo, med: () => pMed, settings: () => pSettings, signal: () => pSignal, vent: () => pVent, plans: () => pPlans, insights: () => pInsights, rhythm: () => pRhythm, axis: () => pAxis, anchors: () => pAnchors, catalog: () => pCatalog, prep: () => pVisit };
 function renderP() {
-  if (!TABS.some(t => t[0] === S.tab)) S.tab = S.tab === 'rhythm' || S.tab === 'visit' ? 'between' : 'today';
+  if (!TABS.some(t => t[0] === S.tab)) S.tab = S.tab === 'visit' ? 'between' : 'today';
   S.stack = S.stack.filter(x => SCREENS[x.name]);
   const m = M0(), v = $('#view'), top = S.stack[S.stack.length - 1], isFetch = S.tab === 'fetch' && !top, chat = top && ['vent', 'room', 'clinic', 'bubble'].includes(top.name), sgo = top && top.name === 'stepgo', full = isFetch || chat;
   const fxFull = isFetch && ((S.fxMode && S.fxMode !== 'home') || S.fxMenu);
   $('#screen').classList.remove('typing'); $('#screen').classList.toggle('notab', !!(chat || fxFull || sgo)); $('#screen').classList.toggle('fxon', isFetch);
   attendSync();
   renderTabbar($('#tabbar'), TABS, S.tab, k => { goTab(k); $('#view').scrollTop = 0; });
-  const f = top ? SCREENS[top.name]() : { today: pToday, fetch: pFetchTab, between: pBetween, group: pGroup }[S.tab];
+  const f = top ? SCREENS[top.name]() : { today: pToday, rhythm: pRhythm, fetch: pFetchTab, between: pBetween, group: pGroup }[S.tab];
   v.className = 'view ' + (full ? 'fetch ' : '') + (S.hideNums ? 'nonum ' : '') + (navDir === 'push' ? 'push' : navDir === 'pop' ? 'popb' : ''); void v.offsetWidth;
   v.innerHTML = f(m, top && top.arg); navDir = 'tab';
   attachGlass($('#tabbar'), isFetch ? ($('#gw-scroll') || v) : chat ? ($('#vent-scroll') || $('#room-scroll') || v) : v);
@@ -11523,7 +11524,7 @@ function rhScope(m) {
 }
 function pRhythm(m) {
   const C = catToday(m);
-  return `${subhdr('리듬')}<p class="fine rh-sub">${KE(`지표 ${CATALOG.length}개 중 오늘 ${C.n}개가 들어왔어요`, `${C.n} of ${CATALOG.length} daily measures came in today`)}</p>
+  return `${S.stack.length ? subhdr('리듬') : '<div class="sub-hdr"><h1>리듬</h1></div>'}<p class="fine rh-sub">${KE(`지표 ${CATALOG.length}개 중 오늘 ${C.n}개가 들어왔어요`, `${C.n} of ${CATALOG.length} daily measures came in today`)}</p>
     <div class="sec">${rhHero(m)}${rhDoms(m)}${ancCard(m)}${rhScope(m)}${insStrip(m)}<div class="endsp" aria-hidden="true"></div></div>`;
 }
 /* 영역 화면 — 구성 개념마다 직관 지표 → 직접 답한 것 → 접힌 분석 지표. 판단에 쓰는 지표는 자세히 보기 · 진료에 담기 · 통화에서 묻기로 이어진다 */
@@ -18760,6 +18761,7 @@ function pnKey() {
   const top = S.stack[S.stack.length - 1];
   if (top) return PN['s-' + top.name] ? 's-' + top.name : S.tab;
   if (S.tab === 'fetch') { if (S.fxMenu) return 'fx-menu'; if (S.fxPlus) return 'fx-plus'; if (S.fxMode === 'chat' && S.task) return S.task.said ? 'fx-said' : 'fx-work'; if (S.fxMode === 'chat' && S.fetchView === 'thread' && S.fetchMode === 'work') return 'fx-work'; const k = 'fx-' + (S.fxMode || 'home'); return PN[k] ? k : 'fx-home'; }
+  if (S.tab === 'rhythm') return 's-rhythm';   // 발표판: 리듬 탭은 리듬 화면 설명을 쓴다
   return PN[S.tab] ? S.tab : 'today';
 }
 /* ── 설명 층 — 장 셋 · 12단계 · 화면 옆 설명 카드 하나 · 발표자 창 ─────────────────────
@@ -18789,7 +18791,7 @@ const STORY = [
   { ch: 0, k: 'today', intro: true, go: stApp('today') },
   { ch: 0, k: 'today', go: stApp('today') },
   { ch: 0, k: 'between', go: stApp('between') },
-  { ch: 0, k: 's-rhythm', go: stApp('today', [{ name: 'rhythm' }]) },
+  { ch: 0, k: 's-rhythm', go: stApp('rhythm') },
   { ch: 2, k: () => coOn() ? 'co-today' : 'doc-pre', go: stDoc('today'), hi: stHi,
     link: () => coOn() ? KE('수아가 앱에서 한 실천과 상담에 가져갈 질문이 이 줄에 붙어요.', 'What Sua practiced in the app and the question she is bringing sit on this row.')
       : KE('수아의 데일리콜과 생활 신호가 진료 전 요약으로 이어져요.', "Sua's daily calls and life signals carry into the pre-visit summary.") },
